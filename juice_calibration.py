@@ -248,12 +248,14 @@ def calibrate_dataset(
     seed: int = 20261215,
     accuracy_threshold: float = 0.75,
     bootstrap_replicates: int = 500,
-    concentration_unit: str = "auto",
+    concentration_unit: str = "percent",
 ) -> dict[str, Any]:
     """Calibrate and report LDA and cubic regression models from a CSV file.
 
-    ``concentration_unit`` accepts ``"auto"``, ``"fraction"``, or ``"percent"``.
-    In auto mode, values entirely within [0, 1] are interpreted as fractions.
+    ``concentration_unit`` accepts ``"percent"``, ``"fraction"``, or ``"auto"``.
+    Percentage input is the default, so 1 means 1% and 100 means 100%.
+    Use ``"fraction"`` for ratio-valued data; auto mode treats values entirely
+    within [0, 1] as fractions.
     """
     if not 0 < accuracy_threshold <= 1:
         raise ValueError("accuracy_threshold must be in (0, 1].")
